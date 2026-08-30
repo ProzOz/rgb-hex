@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rgb-hex</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #070b16; color: #e8eefc; font-family: ui-sans-serif, system-ui, sans-serif; }
+    main { max-width: 420px; margin: 2.4rem auto; padding: 0 1rem; }
+    input { width: 100%; background: #12182d; color: inherit; border: 1px solid #2a3358; border-radius: 8px; padding: .5rem .65rem; margin: .3rem 0 0.8rem; }
+    #swatch { height: 72px; border-radius: 12px; border: 1px solid #2a3358; }
+    a { color: #a78bfa; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 style="font-size:1.1rem">rgb-hex</h1>
+  <p><a href="https://เรียนควอนตัม.com">เรียนควอนตัม.com</a> is the booth.</p>
+  <label>hex <input id="hex" value="#7c3aed" /></label>
+  <label>r <input id="r" type="number" min="0" max="255" /></label>
+  <label>g <input id="g" type="number" min="0" max="255" /></label>
+  <label>b <input id="b" type="number" min="0" max="255" /></label>
+  <div id="swatch"></div>
+</main>
+<script>
+const hex = document.getElementById("hex");
+const r = document.getElementById("r");
+const g = document.getElementById("g");
+const b = document.getElementById("b");
+const sw = document.getElementById("swatch");
+function clamp(n) { n = Number(n); if (!Number.isFinite(n)) return 0; return Math.min(255, Math.max(0, Math.round(n))); }
+function paint(R,G,B) {
+  const h = "#" + [R,G,B].map((x) => x.toString(16).padStart(2,"0")).join("");
+  sw.style.background = h;
+  return h;
+}
+function fromHex() {
+  let s = hex.value.trim().replace(/^#/, "");
+  if (s.length === 3) s = s.split("").map((c) => c + c).join("");
+  if (!/^[0-9a-fA-F]{6}$/.test(s)) return;
+  const R = parseInt(s.slice(0,2),16), G = parseInt(s.slice(2,4),16), B = parseInt(s.slice(4,6),16);
+  r.value = R; g.value = G; b.value = B;
+  paint(R,G,B);
+}
+function fromRgb() {
+  const R = clamp(r.value), G = clamp(g.value), B = clamp(b.value);
+  hex.value = paint(R,G,B);
+}
+hex.addEventListener("input", fromHex);
+[r,g,b].forEach((el) => el.addEventListener("input", fromRgb));
+fromHex();
+</script>
+</body>
+</html>
